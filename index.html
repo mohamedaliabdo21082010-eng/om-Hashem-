@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مطعم أم هاشم | المنيو والطلب</title>
+<meta name="theme-color" content="#1a1a1a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="offline-banner" id="offBanner" data-i="offBanner"></div>
+
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo-area">
+      <div class="logo-icon"><span>👨‍🍳</span></div>
+      <div class="logo-text"><h1 data-i="brand">أم هاشم</h1><p>Om Hashem</p></div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" data-ph="search">
+      <span class="search-icon">🔍</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="settingsBtn" aria-label="settings">⚙️</button>
+      <button class="cart-btn" id="cartBtn"><span data-i="cart"></span> <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <h2 data-i="heroT"></h2>
+    <p data-i="heroS"></p>
+    <span class="status" id="status"></span>
+  </div>
+</section>
+
+<nav class="categories-nav"><div class="container categories-scroll" id="categoriesNav"></div></nav>
+<main class="container"><section id="menuContainer" class="menu-grid"></section></main>
+
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h2 data-i="cartTitle"></h2><button class="x" data-close>✕</button></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="cart-total"><span data-i="total"></span><strong id="cartTotal">0</strong></div>
+    <button class="checkout-btn" id="checkoutBtn" data-i="checkout"></button>
+  </div>
+</aside>
+
+<aside class="drawer" id="settingsDrawer">
+  <div class="drawer-head"><h2 data-i="settings"></h2><button class="x" data-close>✕</button></div>
+  <div class="drawer-body" id="settingsBody"></div>
+</aside>
+
+<div class="modal" id="checkoutModal"><div class="modal-box" id="coBody"></div></div>
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
+
+<footer class="site-footer">
+  <p data-i="call"></p>
+  <a class="phone" href="tel:01060808085">01060808085</a>
+  <p class="complaints"><span data-i="comp"></span> 01030382626</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
