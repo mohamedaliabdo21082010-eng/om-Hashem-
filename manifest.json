@@ -1,14 +1,1 @@
-{
-  "name": "مطعم أم هاشم",
-  "short_name": "أم هاشم",
-  "description": "منيو وطلب أونلاين - مطعم أم هاشم",
-  "start_url": "/",
-  "scope": "/",
-  "display": "standalone",
-  "orientation": "portrait",
-  "lang": "ar",
-  "dir": "rtl",
-  "background_color": "#1a1a1a",
-  "theme_color": "#1a1a1a",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
-}
+{"name":"مطعم أم هاشم","short_name":"أم هاشم","start_url":"/","display":"standalone","background_color":"#121011","theme_color":"#121011","lang":"ar","dir":"rtl","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}

@@ -1,74 +1,48 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>مطعم أم هاشم | المنيو والطلب</title>
-<meta name="theme-color" content="#1a1a1a">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div class="offline-banner" id="offBanner" data-i="offBanner"></div>
-
-<header class="header">
-  <div class="container header-inner">
-    <div class="logo-area">
-      <div class="logo-icon"><span>👨‍🍳</span></div>
-      <div class="logo-text"><h1 data-i="brand">أم هاشم</h1><p>Om Hashem</p></div>
-    </div>
-    <div class="search-box">
-      <input type="text" id="searchInput" data-ph="search">
-      <span class="search-icon">🔍</span>
-    </div>
-    <div class="header-actions">
-      <button class="icon-btn" id="settingsBtn" aria-label="settings">⚙️</button>
-      <button class="cart-btn" id="cartBtn"><span data-i="cart"></span> <span class="cart-count" id="cartCount">0</span></button>
-    </div>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="hero-glow"></div>
-  <div class="container">
-    <h2 data-i="heroT"></h2>
-    <p data-i="heroS"></p>
-    <span class="status" id="status"></span>
-  </div>
-</section>
-
-<nav class="categories-nav"><div class="container categories-scroll" id="categoriesNav"></div></nav>
-<main class="container"><section id="menuContainer" class="menu-grid"></section></main>
-
-<aside class="drawer" id="cartDrawer">
-  <div class="drawer-head"><h2 data-i="cartTitle"></h2><button class="x" data-close>✕</button></div>
-  <div class="drawer-body" id="cartItems"></div>
-  <div class="drawer-foot">
-    <div class="cart-total"><span data-i="total"></span><strong id="cartTotal">0</strong></div>
-    <button class="checkout-btn" id="checkoutBtn" data-i="checkout"></button>
-  </div>
-</aside>
-
-<aside class="drawer" id="settingsDrawer">
-  <div class="drawer-head"><h2 data-i="settings"></h2><button class="x" data-close>✕</button></div>
-  <div class="drawer-body" id="settingsBody"></div>
-</aside>
-
-<div class="modal" id="checkoutModal"><div class="modal-box" id="coBody"></div></div>
-<div class="overlay" id="overlay"></div>
-<div class="toast" id="toast"></div>
-
-<footer class="site-footer">
-  <p data-i="call"></p>
-  <a class="phone" href="tel:01060808085">01060808085</a>
-  <p class="complaints"><span data-i="comp"></span> 01030382626</p>
-</footer>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مطعم أم هاشم</title><meta name="theme-color" content="#121011"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121011;--c:#1e1a1b;--t:#fff7ea;--m:#b5aaa0;--g:#f2b705;--r:#d1121b}
+[data-theme=light]{--bg:#fff8ec;--c:#fff;--t:#251b17;--m:#76675d}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--t);padding-bottom:100px;transition:background .4s}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.w{max-width:1150px;margin:auto;padding:0 14px}[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 0 8px}header .w{display:flex;align-items:center;gap:10px}
+header img{width:52px;height:52px;border-radius:50%}header b{flex:1;font-size:1.3rem}
+.ib{width:46px;height:46px;border-radius:14px;background:var(--c);font-size:1.5rem}
+.ad{display:block;position:relative;margin:10px 0;border:2px solid var(--g);border-radius:24px;overflow:hidden;background:url(ma.jpg) center/cover;min-height:170px;color:#fff;text-decoration:none;text-align:center}
+.ad span{position:absolute;inset:auto 10% 14px;background:#000b;border-radius:16px;padding:8px;animation:fl 3s ease-in-out infinite}.ad b{display:block;color:var(--g);font-size:1.15rem}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.hero{text-align:center;margin:16px 0}.hero img{width:min(300px,75%);border-radius:28px;box-shadow:0 20px 50px #d1121b55}
+input,textarea{width:100%;padding:12px 16px;border-radius:14px;border:2px solid #8884;background:var(--c);margin:5px 0}
+#cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+#cats button{padding:8px 18px;border-radius:50px;background:var(--c);font-weight:700;transition:.25s}#cats .on{background:var(--r);color:#fff;transform:scale(1.07)}
+#grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(165px,100%),1fr))}
+.cd{background:var(--c);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent;animation:in .5s both;transition:transform .3s,border-color .3s}
+.cd:hover{transform:translateY(-6px);border-color:var(--g)}.cd>img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .5s}.cd:hover>img{transform:scale(1.07)}
+.cd div{padding:10px;flex:1;display:flex;flex-direction:column;gap:6px;position:relative;background:var(--c)}.cd p{color:var(--m);font-size:.85rem}
+.add{margin-top:auto;background:var(--r);color:#fff;border-radius:12px;padding:8px;font-weight:700;display:flex;justify-content:space-between;gap:6px}.add:active{transform:scale(.94)}.add:disabled{background:#777}
+@keyframes in{from{opacity:0;transform:translateY(25px) scale(.95)}}
+#fab{position:fixed;z-index:6;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:14px;max-width:460px;margin:auto;background:linear-gradient(100deg,var(--r),#8f0710);color:#fff;border:2px solid var(--g);border-radius:50px;padding:12px 20px;display:flex;justify-content:space-between;font-weight:900;box-shadow:0 10px 30px #0008}
+.bump{animation:bp .5s}@keyframes bp{40%{transform:scale(1.08) rotate(-1deg)}}
+dialog{margin:auto auto 0;width:min(500px,100%);max-width:100%;max-height:90dvh;border:0;border-radius:28px 28px 0 0;background:var(--bg);color:var(--t);padding:18px}
+dialog[open]{animation:in .35s}dialog::backdrop{background:#000a}
+@media(min-width:700px){dialog{margin:auto;border-radius:28px}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
+.it{background:var(--c);padding:8px;border-radius:16px}.it img{width:54px;height:54px;border-radius:12px;object-fit:cover}.it span{flex:1}.it button{width:34px;height:34px;border-radius:50%;background:var(--bg);font-weight:900}
+.go{width:100%;background:var(--r);color:#fff;border-radius:14px;padding:12px;font-weight:900;margin-top:8px;display:block;text-align:center;text-decoration:none}
+.seg{display:flex;gap:6px}.seg button{padding:6px 16px;border-radius:50px;background:var(--c)}.seg .on{background:var(--g);color:#111}
+/* Ink switch & ring: adapted from UI Moments, MIT (c) 2026 guanmo-ai, see ui-moments-LICENSE.txt */
+.ink{position:relative;width:84px;height:46px;border-radius:23px;background:#8885;overflow:hidden;direction:ltr}
+.ink i{position:absolute;inset:0;background:var(--g);clip-path:circle(0 at 23px 50%);transition:clip-path .6s}
+.ink b{position:absolute;top:5px;left:5px;width:36px;height:36px;border-radius:50%;background:#fff;transition:translate .5s cubic-bezier(.3,1.45,.5,1)}
+.ink[aria-checked=true] i{clip-path:circle(90px at 61px 50%)}.ink[aria-checked=true] b{translate:38px}
+#dl{width:84px;height:84px;display:block;margin:6px auto}#dl svg{width:100%;fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#dl .p{stroke:var(--g);stroke-dasharray:227;stroke-dashoffset:227;transition:stroke-dashoffset 1.2s}#dl.on .p{stroke-dashoffset:0}#dl.on .a{animation:fl .6s 2}
+</style></head><body>
+<header><div class="w"><img src="logo.png" alt=""><b id="brand">أم هاشم</b><button class="ib" id="menuBtn" aria-label="الإعدادات">☰</button></div></header>
+<main class="w">
+<a class="ad" href="https://bio.site/mohamedali1" target="_blank" rel="noopener"><span><b>✨ عايز موقع زي ده لمشروعك؟</b>تواصل معايا من هنا 🚀</span></a>
+<div class="hero"><img src="logo.png" alt="مطعم أم هاشم"><p id="state"></p></div>
+<input id="q" type="search"><nav id="cats"></nav><div id="grid"></div></main>
+<button id="fab"></button><dialog id="dlg"></dialog><script src="app.js"></script></body></html>
