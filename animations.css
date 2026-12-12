@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Motion system. Every animation here answers a user action or reveals
+   content; none is decorative filler. All of it is neutralised under
+   prefers-reduced-motion at the bottom of this file.
+   ========================================================================== */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes badge-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+@keyframes qty-bump {
+  0% { transform: translateY(0); opacity: 1; }
+  35% { transform: translateY(-5px); opacity: 0.5; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+@keyframes ambient-drift {
+  0% { background-position: 0% 40%; }
+  50% { background-position: 100% 60%; }
+  100% { background-position: 0% 40%; }
+}
+@keyframes arch-draw {
+  from { stroke-dashoffset: 120; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* Utility entrance classes (one-shot, on mount) */
+.anim-fade-in { animation: fade-in var(--dur-slow) var(--ease-out) both; }
+.anim-slide-up { animation: slide-up var(--dur-slow) var(--ease-out) both; }
+.anim-slide-down { animation: slide-down var(--dur) var(--ease-out) both; }
+.anim-delay-1 { animation-delay: 80ms; }
+.anim-delay-2 { animation-delay: 160ms; }
+.anim-delay-3 { animation-delay: 240ms; }
+
+/* Scroll reveal — see components/ui/Reveal.tsx.
+   Content is visible by default (no-JS safe). Reveal sets data-reveal="hidden"
+   only for elements that start below the fold, then "shown" on entry. */
+[data-reveal] {
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(min(var(--i, 0), 8) * 70ms);
+}
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(22px);
+}
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Skeleton shimmer for loading states */
+.skeleton {
+  background: linear-gradient(100deg, var(--ivory-100) 30%, var(--ivory-200) 50%, var(--ivory-100) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: var(--r-sm);
+}
+
+.spinner {
+  inline-size: 20px;
+  block-size: 20px;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal='hidden'] {
+    opacity: 1;
+    transform: none;
+  }
+  .skeleton {
+    animation: none;
+  }
+}
